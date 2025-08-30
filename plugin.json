@@ -1,0 +1,42 @@
+{
+  "name": "excel-to-markdown-converter",
+  "version": "1.0.0",
+  "description": "将Excel商品数据转换为Markdown格式的Dify插件",
+  "main": "app.py",
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/excel-to-markdown-converter"
+  },
+  "keywords": ["dify", "excel", "markdown", "converter", "plugin"],
+  "dependencies": {
+    "flask": "^2.3.0",
+    "pandas": "^2.0.0",
+    "openpyxl": "^3.1.0"
+  },
+  "endpoints": [
+    {
+      "path": "/convert",
+      "method": "POST",
+      "description": "将Excel数据转换为Markdown格式",
+      "parameters": {
+        "excel_data": {
+          "type": "string",
+          "description": "base64编码的Excel文件数据",
+          "required": true
+        },
+        "file_name": {
+          "type": "string",
+          "description": "文件名",
+          "default": "商品数据.xlsx"
+        }
+      }
+    },
+    {
+      "path": "/health",
+      "method": "GET",
+      "description": "健康检查接口"
+    }
+  ]
+}
